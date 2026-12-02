@@ -1,0 +1,22 @@
+# Postgres and Redis for the run database and the worker queue (milestone 2).
+# Milestone 1 does not need them: `adforge run` works without Docker.
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: adforge
+      POSTGRES_PASSWORD: adforge
+      POSTGRES_DB: adforge
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U adforge"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:7
+    ports: ["127.0.0.1:6379:6379"]
+
+volumes:
+  pgdata:

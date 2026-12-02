@@ -1,0 +1,11 @@
+# Invented product. No real brands in this repo.
+product_name: Lumio Flask
+facts:
+  - Keeps drinks cold for 24 hours and hot for 12.
+  - A light ring on the cap reminds you to drink water.
+  - Made from recycled steel, fits any car cup holder.
+platform: reels
+tone: friendly, confident
+language: en
+seed: 1234
+# reference_image: assets/lumio.png   # CC0 or own image, sent with every image call

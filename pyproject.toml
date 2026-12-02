@@ -1,0 +1,40 @@
+[project]
+name = "adforge"
+version = "0.1.0"
+description = "Product brief to short video ad: generation pipeline with VLM quality gate"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [{ name = "hercegman" }]
+dependencies = [
+    "anthropic>=0.80",
+    "httpx>=0.27",
+    "pillow>=10.4",
+    "pydantic>=2.8",
+    "python-dotenv>=1.0",
+    "pyyaml>=6.0",
+    "typer>=0.12",
+]
+
+[project.scripts]
+adforge = "adforge.cli:app"
+
+[dependency-groups]
+dev = ["pytest>=8.3", "pytest-asyncio>=0.24", "ruff>=0.6"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["B008"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+markers = ["ffmpeg: needs ffmpeg and ffprobe on PATH"]
